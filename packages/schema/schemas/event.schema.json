@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eventledger.local/schemas/event.schema.json",
+  "title": "Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "title",
+    "one_liner",
+    "state",
+    "is_stale",
+    "evidence_tier",
+    "credibility",
+    "current_version_no",
+    "degraded",
+    "degraded_reasons",
+    "last_update_time"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "primary_entity_id": { "type": ["string", "null"] },
+    "anchor_claim_id": { "type": ["string", "null"] },
+    "title": { "type": "string", "minLength": 1 },
+    "one_liner": { "type": "string", "minLength": 1 },
+    "state": { "type": "string", "enum": ["pending", "corroborated", "confirmed", "corrected", "denied", "disputed"] },
+    "is_stale": { "type": "boolean" },
+    "evidence_tier": { "type": "string", "enum": ["E1", "E2", "E3", "E4", "E5"] },
+    "credibility": { "type": "string", "enum": ["high", "medium", "low"] },
+    "current_version_no": { "type": "integer", "minimum": 1 },
+    "degraded": { "type": "boolean" },
+    "degraded_reasons": { "type": "array", "items": { "type": "string" } },
+    "first_disclose_time": { "type": ["string", "null"], "format": "date-time" },
+    "event_time": { "type": ["string", "null"], "format": "date-time" },
+    "fetch_time": { "type": ["string", "null"], "format": "date-time" },
+    "last_update_time": { "type": "string", "format": "date-time" }
+  }
+}

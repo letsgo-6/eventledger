@@ -1,0 +1,26 @@
+{
+  "description": "原创虚构样本，包含澄清前后版本、原文 Span 与模拟行情。",
+  "curated_event_ids": [
+    "evt_demo001_rumor_clarify_01",
+    "evt_demo002_earnings_01"
+  ],
+  "projects": [
+    {
+      "id": "all",
+      "label": "全部虚构演示档案",
+      "description": "传闻澄清与业绩公告"
+    },
+    {
+      "id": "DEMO001",
+      "label": "循光微栈（虚构）",
+      "description": "订单传闻与澄清",
+      "thscode": "DEMO001"
+    },
+    {
+      "id": "DEMO002",
+      "label": "织雾存储（虚构）",
+      "description": "试运行季度业绩",
+      "thscode": "DEMO002"
+    }
+  ]
+}

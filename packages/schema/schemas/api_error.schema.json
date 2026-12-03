@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eventledger.local/schemas/api_error.schema.json",
+  "title": "ApiErrorEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "message", "detail", "degraded", "retryable"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "SOURCE_TIMEOUT",
+        "SOURCE_EMPTY",
+        "LLM_INVALID_OUTPUT",
+        "LLM_TIMEOUT",
+        "SPAN_INVALID",
+        "NUMBER_CHECK_FAILED",
+        "HUMAN_LOCKED",
+        "CONFLICT_OPEN",
+        "NOT_FOUND"
+      ]
+    },
+    "message": { "type": "string", "minLength": 1 },
+    "detail": { "type": ["string", "object", "null"] },
+    "degraded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["capability", "reason"],
+        "properties": {
+          "capability": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "retryable": { "type": "boolean" }
+  }
+}

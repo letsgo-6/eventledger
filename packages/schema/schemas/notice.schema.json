@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eventledger.local/schemas/notice.schema.json",
+  "title": "Notice",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "version_no",
+    "merge_bucket_key",
+    "change_type",
+    "summary_after",
+    "trigger_count",
+    "is_read",
+    "created_at"
+  ],
+  "properties": {
+    "notice_id": { "type": "integer", "minimum": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "version_no": { "type": "integer", "minimum": 1 },
+    "merge_bucket_key": { "type": "string", "minLength": 1 },
+    "change_type": { "type": "string", "enum": ["state_flip", "denied", "corrected", "new_e1", "stale", "new_conflict"] },
+    "summary_before": { "type": ["string", "null"] },
+    "summary_after": { "type": "string", "minLength": 1 },
+    "trigger_count": { "type": "integer", "minimum": 1 },
+    "is_read": { "type": "boolean" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

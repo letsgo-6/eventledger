@@ -1,0 +1,121 @@
+========================================================================
+EventLedger v2.4 交接部署与后续操作指南（人 + Codex 高效协作版）
+========================================================================
+
+[0. 当前基线与目录]
+- 当前版本: EventLedger v2.4 (本地前后端均已跑通, 32/32 pytest 通过, 0 密钥泄露)
+- 独立最小交接目录: EventLedger-v2.4-handover/
+- 已保留资源: 目录根部 .env 内已包含当前可用的 Supabase DB / DeepSeek / iFinD MCP / 扶摇 API Key
+- 安全红线: 严禁把 .env 提交或推送到任何 Git 仓库! 云端部署时手动复制 .env 键值到云平台环境变量面板。
+
+------------------------------------------------------------------------
+[阶段 1: 用 Codex 创建干净 GitHub 仓库并推送源码]
+------------------------------------------------------------------------
+操作顺序:
+1. 先在 GitHub 网页新建一个空仓库 (Public 或 Private 均可, 勿勾选自动生成 README).
+2. 用 Codex CLI / IDE 打开交接目录 EventLedger-v2.4-handover/ 并发送下方 Prompt:
+
+>>> 发给 Codex 的指令 (阶段 1):
+请检查当前目录 EventLedger-v2.4-handover 的 .gitignore，确保 .env、node_modules、.next、.venv、__pycache__ 均被忽略且不包含任何真实密钥（可先运行正则扫描非 .env 文件）。确认安全后，初始化 git 仓库，提交全部源码（commit message: "feat: EventLedger v2.4 release"），不要包含 .env 文件，然后先暂停告诉我 git status 和 remote 添加命令，由我提供 GitHub 仓库地址后再推送到 main 分支。
+<<<
+
+3. 人工核对: 确认 Codex 回报的文件列表里没有 .env，把你的 GitHub URL 告诉 Codex 让它执行 git remote add & git push -u origin main。
+
+------------------------------------------------------------------------
+[阶段 2: 部署后端 FastAPI 服务 (推荐 Render 或 Railway)]
+------------------------------------------------------------------------
+推荐配置 (以 Render Web Service 为例; Railway 同理):
+- 关联仓库: 刚才推送的 GitHub 仓库
+- Root Directory: 留空 (仓库根目录)
+- Language / Runtime: Python 3.12 (若使用 Railway 可直接选 Python 3.12)
+- Build Command:
+  pip install -e ./services/pipeline
+- Start Command:
+  PYTHONPATH=services/pipeline uvicorn app.main:app --app-dir services/pipeline --host 0.0.0.0 --port $PORT
+- Health Check Path:
+  /v1/health
+
+必须粘贴到云端后端面板的 Environment Variables (直接从本地 .env 复制值):
+  DATABASE_URL             = <复制本地 .env>
+  LLM_PROVIDER             = deepseek
+  LLM_API_KEY              = <复制本地 .env>
+  LLM_BASE_URL             = https://api.deepseek.com
+  LLM_MODEL                = deepseek-chat
+  IFIND_MCP_KEY            = <复制本地 .env>
+  IFIND_MCP_URL            = https://api-mcp.51ifind.com:8643/ds-mcp-servers/hexin-ifind-ds-mcp
+  HITHINK_FINANCE_API_KEY  = <复制本地 .env>
+  FUYAO_BASE_URL           = https://fuyao.aicubes.cn
+  DEMO_MODE                = false        (若想无外网依赖保底可设 true; 建议 false 以展示真实 AI 与实时检索)
+  APP_TIMEZONE             = Asia/Shanghai
+  PIPELINE_API_TOKEN       = <可选: 自己设一个随机高强度字符串, 留空则免鉴权>
+
+部署完成验证 (记下生成的公网域名 BACKEND_URL, 例如 https://eventledger-api.onrender.com):
+  在浏览器打开 https://<BACKEND_URL>/v1/health 应看到 {"ok":true,"public_tables":...}
+
+>>> 如需让 Codex 帮你加 Render 一键蓝图 render.yaml 或 Dockerfile，发此指令:
+请检查当前仓库是否需要补充 render.yaml 或轻量 Python Dockerfile 以兼容 Render/Railway 部署（启动端口绑定 $PORT、PYTHONPATH=services/pipeline），写好后运行本地导入校验并提交推送，不要写入任何密钥。
+<<<
+
+------------------------------------------------------------------------
+[阶段 3: 部署前端 Next.js 服务 (推荐 Vercel)]
+------------------------------------------------------------------------
+推荐配置 (Vercel):
+- Import 刚才的 GitHub 仓库
+- Root Directory: apps/web   <--- 关键! 务必选 apps/web
+- Framework Preset: Next.js
+- Install Command: npm ci
+- Build Command: npm run build
+
+必须粘贴到 Vercel Environment Variables (Production + Preview):
+  DATABASE_URL             = <复制本地 .env>
+  DATABASE_URL_READONLY    = <复制本地 .env, 或与 DATABASE_URL 相同>
+  PIPELINE_BASE_URL        = https://<阶段 2 拿到的 BACKEND_URL>   (末尾不要加 /)
+  PIPELINE_API_TOKEN       = <与阶段 2 后端保持完全一致, 若后端留空则此处留空>
+  DEMO_MODE                = false
+  APP_TIMEZONE             = Asia/Shanghai
+
+部署完成后立即做一次全量预热:
+  在浏览器访问一次 https://<FRONTEND_URL>/api/health?wait=1
+  看到 {"ok":true,...,"warmed":true,"waitAllDetails":true} 即表示 20 个核心档案已进缓存。
+
+------------------------------------------------------------------------
+[阶段 4: 公网端到端联调验收 (2 分钟快检 + Codex 自动化冒烟)]
+------------------------------------------------------------------------
+你可以把公网 URL 发给 Codex，让它直接跑一条脚本完成全链路冒烟测试:
+
+>>> 发给 Codex 的指令 (阶段 4):
+我已经部署好公网环境：
+前端 URL = <填入 Vercel 域名>
+后端 URL = <填入 Render/Railway 域名>
+请不要修改数据库已有 20 个核心档案内容。仅用只读请求和读取 /api/settings 验证以下项目并输出报告：
+1. GET <前端URL>/api/health?wait=1 返回 200 且 warmed=true；
+2. /, /events, /notices, /eval, /audit, /events/evt_002281_sz_rumor_clarify_01?v=2 均 HTTP 200；
+3. GET <前端URL>/api/settings 返回 15 项字段且密钥全部脱敏无明文；
+4. POST <前端URL>/api/settings/test 返回 db/llm/ifind/fuyao 连通情况；
+5. POST <前端URL>/api/agent/chat/stream 发送 "帮我查一下贵州茅台 600519 最近的公告与扶摇行情"，确认 SSE 流式返回 live_items 与行情。
+<<<
+
+人工目视检查重点 (浏览器打开 <前端URL>):
+[ ] 左侧导航最下方「系统设置 (API / .env)」点击弹出,「测试接口连通性」4 项变绿。
+[ ] 首页聊一句闲聊 (如 "你好, 介绍下什么是 1.6T 光模块"), 走 DeepSeek 自由聊天无报错。
+[ ] 首页点一条库外实时查询 ("帮我查一下贵州茅台 600519 最近的公告、资讯与扶摇行情"), 步骤实时推进并显示行情与原文「查看原文 ->」。
+[ ] 进入 /events 点击蓝色「+ 导入情报 / 建档」, 试一下弹窗展示正常。
+[ ] 点开光迅科技详情页, 检查单行四维时间条、版本对比、三轨时间线与右侧 AI 助手均流畅。
+
+------------------------------------------------------------------------
+[阶段 5: 录制 60-180 秒演示视频 & 提交材料核对]
+------------------------------------------------------------------------
+严格参考 docs/demo_script_v1.md 建议控制在 120 秒一镜到底:
+- 00-15s: 首页工作台展示与自由 DeepSeek 对话 (展示意图分流)
+- 15-45s: 首页触发「实时查库外公司 / 复盘光迅科技」-> 实时步骤流 + 右侧 Span 抽屉高亮原文
+- 45-75s: /events 点击「+ 导入情报 / 建档」+ 跳入光迅科技详情页看四维时间条、v1->v2 翻转与冲突
+- 75-95s: /notices 异动通知中心 + /eval 30 事件盲测与 5 类失败归因 + /audit 人工消歧审计
+- 95-120s: 点击左下角「系统设置」演示评委可自行替换 API Key 与 URL 并一键测试 4 项接口连通性
+
+最终提交给面试官/评委的 5 件清单:
+[ ] 1. 可访问可操作的公网 Web 产品 URL (Vercel 地址)
+[ ] 2. 开源/可读 GitHub 源代码仓库链接 (含最新 README.md & HANDOVER_V2.4.md)
+[ ] 3. 60-180 秒清晰无卡顿演示视频 (推荐 120 秒 MP4)
+[ ] 4. AI 使用与验证记录 (仓库内 docs/AI_LOG.md)
+[ ] 5. 测试与异常/边界覆盖说明 (README.md 第 5-6 节 + docs/eval_b3_report.md + docs/fault_matrix_report.md)
+========================================================================

@@ -1,0 +1,159 @@
+{
+  "source": "EventLedger 原创虚构价格序列",
+  "tickers": {
+    "DEMO001": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795046400000,
+          "open_price": 11.96,
+          "high_price": 12.11,
+          "low_price": 11.88,
+          "close_price": 12.0,
+          "volume": 15000,
+          "turnover": 180000.0
+        },
+        {
+          "date_ms": 1795132800000,
+          "open_price": 12.05,
+          "high_price": 12.2,
+          "low_price": 11.97,
+          "close_price": 12.09,
+          "volume": 15900,
+          "turnover": 192231.0
+        },
+        {
+          "date_ms": 1795392000000,
+          "open_price": 12.14,
+          "high_price": 12.29,
+          "low_price": 12.06,
+          "close_price": 12.18,
+          "volume": 16800,
+          "turnover": 204624.0
+        },
+        {
+          "date_ms": 1795478400000,
+          "open_price": 12.23,
+          "high_price": 12.38,
+          "low_price": 12.15,
+          "close_price": 12.27,
+          "volume": 17700,
+          "turnover": 217179.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 12.32,
+          "high_price": 12.47,
+          "low_price": 12.24,
+          "close_price": 12.36,
+          "volume": 18600,
+          "turnover": 229896.0
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 12.41,
+          "high_price": 12.56,
+          "low_price": 12.33,
+          "close_price": 12.45,
+          "volume": 19500,
+          "turnover": 242775.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 12.5,
+          "high_price": 12.65,
+          "low_price": 12.42,
+          "close_price": 12.54,
+          "volume": 20400,
+          "turnover": 255816.0
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 12.59,
+          "high_price": 12.74,
+          "low_price": 12.51,
+          "close_price": 12.63,
+          "volume": 21300,
+          "turnover": 269019.0
+        }
+      ]
+    },
+    "DEMO002": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795046400000,
+          "open_price": 14.96,
+          "high_price": 15.11,
+          "low_price": 14.88,
+          "close_price": 15.0,
+          "volume": 15000,
+          "turnover": 225000.0
+        },
+        {
+          "date_ms": 1795132800000,
+          "open_price": 15.05,
+          "high_price": 15.2,
+          "low_price": 14.97,
+          "close_price": 15.09,
+          "volume": 15900,
+          "turnover": 239931.0
+        },
+        {
+          "date_ms": 1795392000000,
+          "open_price": 15.14,
+          "high_price": 15.29,
+          "low_price": 15.06,
+          "close_price": 15.18,
+          "volume": 16800,
+          "turnover": 255024.0
+        },
+        {
+          "date_ms": 1795478400000,
+          "open_price": 15.23,
+          "high_price": 15.38,
+          "low_price": 15.15,
+          "close_price": 15.27,
+          "volume": 17700,
+          "turnover": 270279.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 15.32,
+          "high_price": 15.47,
+          "low_price": 15.24,
+          "close_price": 15.36,
+          "volume": 18600,
+          "turnover": 285696.0
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 15.41,
+          "high_price": 15.56,
+          "low_price": 15.33,
+          "close_price": 15.45,
+          "volume": 19500,
+          "turnover": 301275.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 15.5,
+          "high_price": 15.65,
+          "low_price": 15.42,
+          "close_price": 15.54,
+          "volume": 20400,
+          "turnover": 317016.0
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 15.59,
+          "high_price": 15.74,
+          "low_price": 15.51,
+          "close_price": 15.63,
+          "volume": 21300,
+          "turnover": 332919.0
+        }
+      ]
+    }
+  }
+}

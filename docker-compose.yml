@@ -1,0 +1,71 @@
+name: eventledger
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: eventledger-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-event_ledger}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./packages/schema/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-event_ledger}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pipeline:
+    image: python:3.12.7-slim
+    container_name: eventledger-pipeline
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -e ./services/pipeline &&
+             python -m app.config &&
+             python -m scripts.restore_demo_snapshot &&
+             uvicorn app.main:app --app-dir services/pipeline --host 0.0.0.0 --port 8000"
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app/services/pipeline
+      DEMO_MODE: ${DEMO_MODE:-true}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Shanghai}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["full"]
+
+  web:
+    image: node:24.2.0-slim
+    container_name: eventledger-web
+    working_dir: /app/apps/web
+    command: sh -c "npm ci && npm run build && npm run start"
+    env_file:
+      - .env
+    environment:
+      PIPELINE_BASE_URL: http://pipeline:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/app
+    depends_on:
+      pipeline:
+        condition: service_healthy
+    profiles: ["full"]
+
+volumes:
+  pgdata:

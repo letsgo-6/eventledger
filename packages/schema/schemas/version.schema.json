@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eventledger.local/schemas/version.schema.json",
+  "title": "EventVersion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "version_no",
+    "state_after",
+    "one_liner_after",
+    "evidence_tier_after",
+    "diff_json",
+    "actor",
+    "created_at"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "version_no": { "type": "integer", "minimum": 1 },
+    "state_before": { "type": ["string", "null"], "enum": ["pending", "corroborated", "confirmed", "corrected", "denied", "disputed", null] },
+    "state_after": { "type": "string", "enum": ["pending", "corroborated", "confirmed", "corrected", "denied", "disputed"] },
+    "one_liner_before": { "type": ["string", "null"] },
+    "one_liner_after": { "type": "string", "minLength": 1 },
+    "evidence_tier_before": { "type": ["string", "null"], "enum": ["E1", "E2", "E3", "E4", "E5", null] },
+    "evidence_tier_after": { "type": "string", "enum": ["E1", "E2", "E3", "E4", "E5"] },
+    "trigger_claim_id": { "type": ["string", "null"] },
+    "diff_json": {
+      "type": "object",
+      "properties": {
+        "added": { "type": "array", "items": { "type": "string" } },
+        "overturned": { "type": "array", "items": { "type": "string" } },
+        "replaced": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "actor": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

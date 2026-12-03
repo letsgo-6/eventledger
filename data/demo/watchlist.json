@@ -1,0 +1,23 @@
+{
+  "theme": "原创虚构演示",
+  "items": [
+    {
+      "thscode": "DEMO001",
+      "name": "循光微栈（虚构）",
+      "subsector": "演示光通信",
+      "aliases": [
+        "循光微栈"
+      ],
+      "code6": null
+    },
+    {
+      "thscode": "DEMO002",
+      "name": "织雾存储（虚构）",
+      "subsector": "演示存储硬件",
+      "aliases": [
+        "织雾存储"
+      ],
+      "code6": null
+    }
+  ]
+}

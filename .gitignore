@@ -1,0 +1,32 @@
+# 环境变量与本地密钥（严禁提交到仓库）
+.env
+.env.*
+!.env.example
+
+# 依赖与虚拟环境
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+*.egg-info/
+.pytest_cache/
+apps/web/.next/
+
+# 系统临时文件
+.DS_Store
+
+# samples/ 下的本地大文件与原始采样数据
+samples/*
+!samples/.gitkeep
+!samples/README.md
+
+# 独立最小交接打包目录（本地留存，不随原仓库跟踪）
+EventLedger-v2.4-handover/
+
+# 本地真实样本、衍生快照和含样本引文的历史报告
+/data/fixtures/
+/data/gold/
+/data/benchmark_archive/
+/data/curated_events.json
+/docs/eval_b3_report.md
+/docs/gold_b3_review.md

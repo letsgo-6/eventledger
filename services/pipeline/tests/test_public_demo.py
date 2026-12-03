@@ -1,4 +1,5 @@
 from contextlib import nullcontext
+import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -87,3 +88,26 @@ def test_archive_scope_label_uses_the_configured_case_count():
     )
     assert selected == cases
     assert label == "全部核心档案 (2)"
+
+
+def test_public_demo_followups_stay_on_the_retrieved_case(monkeypatch):
+    from pipeline.realtime_ai import load_curated_config
+
+    if not load_curated_config().get("review_cases"):
+        pytest.skip("此检查需要公开虚构演示样本")
+
+    monkeypatch.setenv("EVENTLEDGER_PUBLIC_DEMO", "true")
+    monkeypatch.delenv("PIPELINE_API_TOKEN", raising=False)
+    response = TestClient(backend.app).post(
+        "/v1/agent/chat/stream",
+        json={
+            "message": "复盘循光微栈的传闻与公告",
+            "project_id": "DEMO001",
+            "workflow_id": "rumor_vs_official",
+            "use_llm": False,
+        },
+    )
+    assert response.status_code == 200
+    event = next(part for part in response.text.split("\n\n") if part.startswith("event: result\n"))
+    followups = json.loads(event.split("\ndata: ", 1)[1])["followups"]
+    assert followups and all("循光微栈" in question for question in followups)

@@ -3662,7 +3662,11 @@ async def astream_agent_chat(
                 for c in recalled_claims[:4]
             ]
         if not followups:
-            followups = ["复盘光迅科技传闻与官方澄清差异", "实时研判一条新的市场传闻公告"]
+            if cfg.get("review_cases") and event_rows:
+                company = event_rows[0]["canonical_name"]
+                followups = [f"查看{company}已采信的原文证据", f"复盘{company}的版本和结论变化"]
+            else:
+                followups = ["复盘光迅科技传闻与官方澄清差异", "实时研判一条新的市场传闻公告"]
 
         check_blob = "\n".join([answer, *key_points, *(x["label"] for x in citations), *uncertainties])
         num_ok, bad_nums = verify_summary_numbers(check_blob, source_quotes)

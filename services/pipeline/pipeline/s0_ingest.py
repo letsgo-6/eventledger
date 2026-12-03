@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import UTC, datetime
 import json
 import os
@@ -124,7 +125,9 @@ def run_s0_ingest(
 
     # 1. 导入 Watchlist 与实体别名
     watchlist_data = json.loads((fixtures_dir / "watchlist.json").read_text(encoding="utf-8"))
-    for item in watchlist_data.get("items", []):
+    watch_items = watchlist_data.get("items", [])
+    demo_alias_counts = Counter(alias for item in watch_items for alias in set(item.get("aliases", [])))
+    for item in watch_items:
         thscode = item["thscode"]
         eid = _entity_id_for(thscode)
         session.execute(
@@ -186,7 +189,7 @@ def run_s0_ingest(
                         "eid": eid,
                         "alias": alias,
                         "atype": "full_name" if alias == item["name"] else "short_name",
-                        "ambig": alias in AMBIGUOUS_ALIASES,
+                        "ambig": demo_alias_counts[alias] > 1 if synthetic else alias in AMBIGUOUS_ALIASES,
                     },
                 )
 

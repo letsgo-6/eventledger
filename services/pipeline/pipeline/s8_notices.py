@@ -15,7 +15,7 @@ def compute_merge_bucket_key(event_id: str, dt_utc: datetime) -> str:
     return f"{event_id}:{shanghai_dt.strftime('%Y-%m-%d')}"
 
 
-def run_s8_notices(session: Session, *, run_id: str) -> dict[str, Any]:
+def run_s8_notices(session: Session, *, run_id: str, stable_demo: bool = False) -> dict[str, Any]:
     """为关注事件或核心状态翻转/更正/冲突事件生成并合并通知。"""
     # 1. 确保默认关注核心澄清/更正/框架链标的（若用户尚未配置 watches）
     existing_watches = session.execute(text("SELECT target_type, target_id FROM watches")).mappings().all()
@@ -72,9 +72,9 @@ def run_s8_notices(session: Session, *, run_id: str) -> dict[str, Any]:
 
     today_bucket_suffix = compute_merge_bucket_key("x", datetime.now(UTC)).split(":")[1]
     existing_buckets = {
-        r["merge_bucket_key"]: dict(r)
+        (r["event_id"] if stable_demo else r["merge_bucket_key"]): dict(r)
         for r in session.execute(
-            text("SELECT notice_id, merge_bucket_key, trigger_count, version_no FROM notices")
+            text("SELECT notice_id, event_id, merge_bucket_key, version_no FROM notices ORDER BY notice_id")
         ).mappings()
     }
 
@@ -115,8 +115,9 @@ def run_s8_notices(session: Session, *, run_id: str) -> dict[str, Any]:
         summary_after = f"[{ev['state']}] {ev['one_liner']}"
         bucket_key = f"{eid}:{today_bucket_suffix}"
 
-        if bucket_key in existing_buckets:
-            ex = existing_buckets[bucket_key]
+        notice_key = eid if stable_demo else bucket_key
+        if notice_key in existing_buckets:
+            ex = existing_buckets[notice_key]
             if ex["version_no"] != int(ev["current_version_no"]):
                 session.execute(
                     text(

@@ -270,7 +270,15 @@ export function AppShell({ children, publicDemo }: { children: React.ReactNode; 
 
         {/* 底部系统设置按钮与版本信息 */}
         <div className="border-t border-zinc-200/70">
-          {!publicDemo && (
+          {publicDemo ? (
+            <div className="px-2.5 pt-2">
+              <Link href="/settings" aria-label="系统设置（演示）"
+                className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-zinc-700 hover:bg-zinc-200/75">
+                <Settings className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                {!collapsed && <span className="font-medium">系统设置（演示）</span>}
+              </Link>
+            </div>
+          ) : (
             <div className="px-2.5 pt-2">
               <button
                 type="button"
@@ -329,14 +337,20 @@ export function AppShell({ children, publicDemo }: { children: React.ReactNode; 
             <Link href="/eval" className="hover:text-zinc-900">
               评测
             </Link>
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              aria-label="系统设置"
-              className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
+            {publicDemo ? (
+              <Link href="/settings" aria-label="系统设置（演示）" className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100">
+                <Settings className="h-4 w-4" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-label="系统设置"
+                className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
+            )}
           </nav>
         </header>
 

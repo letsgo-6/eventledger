@@ -372,7 +372,16 @@ class Batch4FaultAndComplianceTests(unittest.TestCase):
         else:
             self.assertEqual(
                 curated["curated_event_ids"],
-                ["evt_demo001_rumor_clarify_01", "evt_demo002_earnings_01"],
+                [
+                    "evt_demo001_rumor_clarify_01",
+                    "evt_demo002_earnings_01",
+                    "evt_demo003_contract_framework_01",
+                    "evt_demo004_rumor_clarify_01",
+                    "evt_demo005_product_tech_01",
+                    "evt_demo006_rumor_clarify_01",
+                    "evt_demo007_product_tech_01",
+                    "evt_demo008_earnings_01",
+                ],
             )
 
         prompt_path = (

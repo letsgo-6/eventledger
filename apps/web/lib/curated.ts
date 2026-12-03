@@ -1,5 +1,7 @@
 import demo from "../../../data/demo/curated_events.json";
 
+export const DEMO_REVIEW_CASES = demo.review_cases;
+
 export const IS_SYNTHETIC_DEMO = process.env.NEXT_PUBLIC_EVENTLEDGER_SYNTHETIC_DEMO === "true";
 
 export const ARCHIVE_STATS = {

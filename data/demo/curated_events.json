@@ -1,14 +1,20 @@
 {
-  "description": "原创虚构样本，包含澄清前后版本、原文 Span 与模拟行情。",
+  "description": "原创虚构样本，覆盖版本演化、证据不足、简称消歧、通知、行情缺失和人工纠偏。",
   "curated_event_ids": [
     "evt_demo001_rumor_clarify_01",
-    "evt_demo002_earnings_01"
+    "evt_demo002_earnings_01",
+    "evt_demo003_contract_framework_01",
+    "evt_demo004_rumor_clarify_01",
+    "evt_demo005_product_tech_01",
+    "evt_demo006_rumor_clarify_01",
+    "evt_demo007_product_tech_01",
+    "evt_demo008_earnings_01"
   ],
   "projects": [
     {
       "id": "all",
       "label": "全部虚构演示档案",
-      "description": "传闻澄清与业绩公告"
+      "description": "核验八份虚构事件的证据、版本与边界"
     },
     {
       "id": "DEMO001",
@@ -21,6 +27,92 @@
       "label": "织雾存储（虚构）",
       "description": "试运行季度业绩",
       "thscode": "DEMO002"
+    },
+    {
+      "id": "DEMO003",
+      "label": "云岫光栅（虚构）",
+      "description": "公告确认采购",
+      "thscode": "DEMO003"
+    },
+    {
+      "id": "DEMO004",
+      "label": "萤溪阵列（虚构）",
+      "description": "单一传闻待核验",
+      "thscode": "DEMO004"
+    },
+    {
+      "id": "DEMO005",
+      "label": "云岫算芯（虚构）",
+      "description": "简称歧义拦截",
+      "thscode": "DEMO005"
+    },
+    {
+      "id": "DEMO006",
+      "label": "霁港传感（虚构）",
+      "description": "证据更新触发异动",
+      "thscode": "DEMO006"
+    },
+    {
+      "id": "DEMO007",
+      "label": "栖岩量测（虚构）",
+      "description": "行情缺失时降级",
+      "thscode": "DEMO007"
+    },
+    {
+      "id": "DEMO008",
+      "label": "澄岑设备（虚构）",
+      "description": "金额口径人工纠偏",
+      "thscode": "DEMO008"
+    }
+  ],
+  "review_cases": [
+    {
+      "event_id": "evt_demo001_rumor_clarify_01",
+      "label": "传闻被公告否认",
+      "expected_state": "denied",
+      "criterion": "官方公告明确否认传闻。"
+    },
+    {
+      "event_id": "evt_demo002_earnings_01",
+      "label": "业绩公告",
+      "expected_state": "confirmed",
+      "criterion": "公告可定位量化经营数据。"
+    },
+    {
+      "event_id": "evt_demo003_contract_framework_01",
+      "label": "公告确认采购",
+      "expected_state": "confirmed",
+      "criterion": "公告可定位量化采购金额。"
+    },
+    {
+      "event_id": "evt_demo004_rumor_clarify_01",
+      "label": "单一传闻待核验",
+      "expected_state": "pending",
+      "criterion": "只有一篇媒体传闻，仍需独立证据。"
+    },
+    {
+      "event_id": "evt_demo005_product_tech_01",
+      "label": "简称歧义拦截",
+      "expected_state": "pending",
+      "criterion": "同一简称对应两家虚构公司。"
+    },
+    {
+      "event_id": "evt_demo006_rumor_clarify_01",
+      "label": "证据更新触发异动",
+      "expected_state": "confirmed",
+      "criterion": "从传闻到公告确认后可在异动通知中回看。"
+    },
+    {
+      "event_id": "evt_demo007_product_tech_01",
+      "label": "行情缺失时降级",
+      "expected_state": "pending",
+      "criterion": "公告仍可追溯，演示行情为空。"
+    },
+    {
+      "event_id": "evt_demo008_earnings_01",
+      "label": "金额口径人工纠偏",
+      "expected_state": "corroborated",
+      "criterion": "累计投入口径不可替代本期新增金额。"
     }
   ]
 }

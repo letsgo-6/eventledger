@@ -59,6 +59,7 @@ def execute_pipeline(
     scope: str = "all",
     fault_profile: str | None = None,
     use_llm: bool = True,
+    stable_demo_notices: bool = False,
 ) -> dict[str, Any]:
     """执行指定 scope 的管线（sync / build / summarize / notify / all）。"""
     run_id = f"run_{datetime.now(UTC).strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
@@ -216,7 +217,7 @@ def execute_pipeline(
         if scope in ("build", "notify", "all"):
             t0 = time.perf_counter()
             with get_session() as session:
-                s8_res = run_s8_notices(session, run_id=run_id)
+                s8_res = run_s8_notices(session, run_id=run_id, stable_demo=stable_demo_notices)
                 _record_stage(
                     session,
                     run_id=run_id,

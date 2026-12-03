@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 import json
 from typing import Any
 
@@ -71,6 +72,18 @@ def run_s1_normalize(session: Session, *, run_id: str) -> dict[str, Any]:
         for m in session.execute(text("SELECT doc_id, raw_mention FROM entity_mentions")).mappings()
     }
 
+    demo_aliases: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    if any(row["source_channel"].startswith("demo_") for row in rows):
+        candidates = session.execute(text(
+            """SELECT a.alias, e.canonical_name, e.thscode
+               FROM entity_aliases a JOIN entities e ON e.entity_id = a.entity_id
+               WHERE a.is_ambiguous AND e.thscode LIKE 'DEMO%'
+               ORDER BY e.thscode"""
+        )).mappings()
+        for candidate in candidates:
+            name = candidate["canonical_name"]
+            demo_aliases[candidate["alias"]].append((name.removesuffix("（虚构）"), f"{name} ({candidate['thscode']})"))
+
     doc_updates: list[dict[str, Any]] = []
     mention_inserts: list[dict[str, Any]] = []
 
@@ -101,14 +114,22 @@ def run_s1_normalize(session: Session, *, run_id: str) -> dict[str, Any]:
             }
         )
 
-        if "曙光" in text_body and "中科曙光" not in text_body and (doc_id, "曙光") not in existing_mentions:
-            mention_inserts.append(
-                {
-                    "did": doc_id,
-                    "cands": json.dumps(["中科曙光(603019.SH)", "曙光股份(600303.SH)"], ensure_ascii=False),
-                }
-            )
-            existing_mentions.add((doc_id, "曙光"))
+        if r["source_channel"].startswith("demo_"):
+            unresolved = {
+                alias: [label for _, label in candidates]
+                for alias, candidates in demo_aliases.items()
+                if len(candidates) > 1 and alias in text_body
+                and not any(name in text_body for name, _ in candidates)
+            }
+        elif "曙光" in text_body and "中科曙光" not in text_body:
+            unresolved = {"曙光": ["中科曙光(603019.SH)", "曙光股份(600303.SH)"]}
+        else:
+            unresolved = {}
+
+        for alias, candidates in unresolved.items():
+            if (doc_id, alias) not in existing_mentions:
+                mention_inserts.append({"did": doc_id, "alias": alias, "cands": json.dumps(candidates, ensure_ascii=False)})
+                existing_mentions.add((doc_id, alias))
 
     if doc_updates:
         session.execute(
@@ -137,7 +158,7 @@ def run_s1_normalize(session: Session, *, run_id: str) -> dict[str, Any]:
             text(
                 """
                 INSERT INTO entity_mentions (doc_id, raw_mention, candidate_entity_ids, status)
-                VALUES (:did, '曙光', CAST(:cands AS jsonb), 'unresolved')
+                VALUES (:did, :alias, CAST(:cands AS jsonb), 'unresolved')
                 """
             ),
             mention_inserts,

@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileWarning, GitBranch } from "lucide-react";
 import { ClaimTypeConfusionMatrix, EvalBaselineChart } from "@/components/EvalBaselineChart";
+import { DemoEvaluation } from "@/components/DemoEvaluation";
+import { isPublicDemo } from "@/lib/publicDemo";
 import { HealthBar } from "@/components/HealthBar";
 import { ARCHIVE_STATS, IS_SYNTHETIC_DEMO } from "@/lib/curated";
 import { getEvalDashboardData, getHealthSummary, type EvalRunRow } from "@/lib/queries";
@@ -17,6 +19,7 @@ const FAILURE_CATEGORY_LABEL: Record<string, { label: string; cls: string }> = {
 };
 
 export default async function EvalPage() {
+  if (isPublicDemo()) return <DemoEvaluation />;
   const [health, data] = await Promise.all([
     getHealthSummary(),
     getEvalDashboardData(),

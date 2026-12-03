@@ -18,6 +18,63 @@
         "织雾存储"
       ],
       "code6": null
+    },
+    {
+      "thscode": "DEMO003",
+      "name": "云岫光栅（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "云岫光栅",
+        "云岫"
+      ],
+      "code6": null
+    },
+    {
+      "thscode": "DEMO004",
+      "name": "萤溪阵列（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "萤溪阵列"
+      ],
+      "code6": null
+    },
+    {
+      "thscode": "DEMO005",
+      "name": "云岫算芯（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "云岫算芯",
+        "云岫"
+      ],
+      "code6": null
+    },
+    {
+      "thscode": "DEMO006",
+      "name": "霁港传感（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "霁港传感"
+      ],
+      "code6": null,
+      "role": "core_chain"
+    },
+    {
+      "thscode": "DEMO007",
+      "name": "栖岩量测（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "栖岩量测"
+      ],
+      "code6": null
+    },
+    {
+      "thscode": "DEMO008",
+      "name": "澄岑设备（虚构）",
+      "subsector": "演示设备",
+      "aliases": [
+        "澄岑设备"
+      ],
+      "code6": null
     }
   ]
 }

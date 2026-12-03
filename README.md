@@ -13,7 +13,7 @@ EventLedger 是一个可自托管的投资事件情报 Agent。它把公告、�
 
 ![EventLedger v2.4 工作台，显示对话输入、核心档案导航和推荐核验流程](docs/media/eventledger-demo.png)
 
-截图来自 v2.4 原验收环境，显示 20 个精选档案。公开仓库提供 2 个原创虚构事件，使用同一套工作台和证据流程。
+截图来自 v2.4 原验收环境，显示 20 个精选档案。[公网演示](https://eventledger-web.onrender.com)提供 8 个原创虚构档案，覆盖传闻核验、版本对照、简称消歧、异动通知、行情缺失和人工纠偏。[演示设置](https://eventledger-web.onrender.com/settings)可体验配置流程，连通性反馈为模拟。
 
 ## 快速开始
 

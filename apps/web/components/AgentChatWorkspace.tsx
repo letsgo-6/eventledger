@@ -20,6 +20,7 @@ import {
   Plus,
   PlusCircle,
   Scale,
+  Settings,
   ShieldAlert,
   TrendingUp,
   X,
@@ -882,6 +883,20 @@ export function AgentChatWorkspace({ publicDemo }: { publicDemo: boolean }) {
                       <ArrowRight className="h-3.5 w-3.5 text-zinc-300 shrink-0" />
                     </button>
                   ))}
+                  {publicDemo && (
+                    <>
+                      <Link href="/audit#disambiguation" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] text-zinc-700 hover:bg-zinc-100/80">
+                        <ShieldAlert className="h-4 w-4 shrink-0 text-zinc-400" />
+                        <span className="flex-1">处理「云岫」简称歧义</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-300" />
+                      </Link>
+                      <Link href="/settings" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] text-zinc-700 hover:bg-zinc-100/80">
+                        <Settings className="h-4 w-4 shrink-0 text-zinc-400" />
+                        <span className="flex-1">体验系统设置</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-300" />
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
 

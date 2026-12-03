@@ -24,8 +24,13 @@ if str(PIPELINE_ROOT) not in sys.path:
     sys.path.insert(0, str(PIPELINE_ROOT))
 
 from app.db import check_db_health, get_session, run_migrations  # noqa: E402
+from pipeline.human_ops import human_override_event  # noqa: E402
 from pipeline.runner import execute_pipeline  # noqa: E402
 from pipeline.s0_ingest import FIXTURES_DIR  # noqa: E402
+
+from pipeline.s8_notices import run_s8_notices  # noqa: E402
+
+DEMO_CORRECTION_EVENT = "evt_demo008_earnings_01"
 
 SNAPSHOT_PATH = REPO_ROOT / "data" / "fixtures" / "llm_cache_snapshot.json"
 
@@ -53,6 +58,27 @@ def export_cache_snapshot() -> int:
     SNAPSHOT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"EXPORTED llm_cache_snapshot: count={len(items)} -> {SNAPSHOT_PATH}")
     return 0
+
+
+def _seed_demo_correction(run_id: str) -> None:
+    actor = "demo-reviewer"
+    with get_session() as session:
+        existing = session.execute(
+            text("SELECT 1 FROM human_overrides WHERE target_id = :event_id AND actor = :actor AND locked"),
+            {"event_id": DEMO_CORRECTION_EVENT, "actor": actor},
+        ).first()
+        if existing:
+            return
+        human_override_event(
+            session,
+            event_id=DEMO_CORRECTION_EVENT,
+            state="corroborated",
+            one_liner="公告披露的是截至期末累计投入 560 万元，本期新增金额尚待披露。",
+            reason_code="wrong_type",
+            note="原规则把累计金额视为已确认的当期投入，人工复核后保留累计口径。",
+            actor=actor,
+        )
+        run_s8_notices(session, run_id=run_id, stable_demo=True)
 
 
 def restore_snapshot_and_build(*, run_build: bool = True) -> int:
@@ -92,8 +118,10 @@ def restore_snapshot_and_build(*, run_build: bool = True) -> int:
     build_failed = False
     if run_build:
         use_llm_cache = (FIXTURES_DIR / "raw_docs.jsonl").is_file()
-        res = execute_pipeline(scope="all", use_llm=use_llm_cache)
+        res = execute_pipeline(scope="all", use_llm=use_llm_cache, stable_demo_notices=not use_llm_cache)
         build_failed = res["status"] == "failed"
+        if not build_failed and not use_llm_cache:
+            _seed_demo_correction(res["run_id"])
         print(f"[3/4] 离线 DEMO_MODE 管线执行完成: run_id={res['run_id']}, status={res['status']}")
     else:
         print("[3/4] 按参数跳过全量重跑")

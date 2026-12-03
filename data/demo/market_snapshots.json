@@ -154,6 +154,260 @@
           "turnover": 332919.0
         }
       ]
+    },
+    "DEMO003": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795478400000,
+          "open_price": 10.98,
+          "high_price": 11.12,
+          "low_price": 10.9,
+          "close_price": 11.0,
+          "volume": 14250,
+          "turnover": 156750.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 11.01,
+          "high_price": 11.15,
+          "low_price": 10.93,
+          "close_price": 11.03,
+          "volume": 14750,
+          "turnover": 162692.5
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 11.04,
+          "high_price": 11.18,
+          "low_price": 10.96,
+          "close_price": 11.06,
+          "volume": 15250,
+          "turnover": 168665.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 11.07,
+          "high_price": 11.21,
+          "low_price": 10.99,
+          "close_price": 11.09,
+          "volume": 15750,
+          "turnover": 174667.5
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 11.1,
+          "high_price": 11.24,
+          "low_price": 11.02,
+          "close_price": 11.12,
+          "volume": 16250,
+          "turnover": 180700.0
+        }
+      ]
+    },
+    "DEMO004": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795478400000,
+          "open_price": 11.98,
+          "high_price": 12.12,
+          "low_price": 11.9,
+          "close_price": 12.0,
+          "volume": 15000,
+          "turnover": 180000.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 12.01,
+          "high_price": 12.15,
+          "low_price": 11.93,
+          "close_price": 12.03,
+          "volume": 15500,
+          "turnover": 186465.0
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 12.04,
+          "high_price": 12.18,
+          "low_price": 11.96,
+          "close_price": 12.06,
+          "volume": 16000,
+          "turnover": 192960.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 12.07,
+          "high_price": 12.21,
+          "low_price": 11.99,
+          "close_price": 12.09,
+          "volume": 16500,
+          "turnover": 199485.0
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 12.1,
+          "high_price": 12.24,
+          "low_price": 12.02,
+          "close_price": 12.12,
+          "volume": 17000,
+          "turnover": 206040.0
+        }
+      ]
+    },
+    "DEMO005": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795478400000,
+          "open_price": 12.98,
+          "high_price": 13.12,
+          "low_price": 12.9,
+          "close_price": 13.0,
+          "volume": 15750,
+          "turnover": 204750.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 13.01,
+          "high_price": 13.15,
+          "low_price": 12.93,
+          "close_price": 13.03,
+          "volume": 16250,
+          "turnover": 211737.5
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 13.04,
+          "high_price": 13.18,
+          "low_price": 12.96,
+          "close_price": 13.06,
+          "volume": 16750,
+          "turnover": 218755.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 13.07,
+          "high_price": 13.21,
+          "low_price": 12.99,
+          "close_price": 13.09,
+          "volume": 17250,
+          "turnover": 225802.5
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 13.1,
+          "high_price": 13.24,
+          "low_price": 13.02,
+          "close_price": 13.12,
+          "volume": 17750,
+          "turnover": 232880.0
+        }
+      ]
+    },
+    "DEMO006": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795478400000,
+          "open_price": 13.98,
+          "high_price": 14.12,
+          "low_price": 13.9,
+          "close_price": 14.0,
+          "volume": 16500,
+          "turnover": 231000.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 14.01,
+          "high_price": 14.15,
+          "low_price": 13.93,
+          "close_price": 14.03,
+          "volume": 17000,
+          "turnover": 238510.0
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 14.04,
+          "high_price": 14.18,
+          "low_price": 13.96,
+          "close_price": 14.06,
+          "volume": 17500,
+          "turnover": 246050.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 14.07,
+          "high_price": 14.21,
+          "low_price": 13.99,
+          "close_price": 14.09,
+          "volume": 18000,
+          "turnover": 253620.0
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 14.1,
+          "high_price": 14.24,
+          "low_price": 14.02,
+          "close_price": 14.12,
+          "volume": 18500,
+          "turnover": 261220.0
+        }
+      ]
+    },
+    "DEMO008": {
+      "daily_status": "ok",
+      "bars": [
+        {
+          "date_ms": 1795478400000,
+          "open_price": 15.98,
+          "high_price": 16.12,
+          "low_price": 15.9,
+          "close_price": 16.0,
+          "volume": 18000,
+          "turnover": 288000.0
+        },
+        {
+          "date_ms": 1795564800000,
+          "open_price": 16.01,
+          "high_price": 16.15,
+          "low_price": 15.93,
+          "close_price": 16.03,
+          "volume": 18500,
+          "turnover": 296555.0
+        },
+        {
+          "date_ms": 1795651200000,
+          "open_price": 16.04,
+          "high_price": 16.18,
+          "low_price": 15.96,
+          "close_price": 16.06,
+          "volume": 19000,
+          "turnover": 305140.0
+        },
+        {
+          "date_ms": 1795737600000,
+          "open_price": 16.07,
+          "high_price": 16.21,
+          "low_price": 15.99,
+          "close_price": 16.09,
+          "volume": 19500,
+          "turnover": 313755.0
+        },
+        {
+          "date_ms": 1795996800000,
+          "open_price": 16.1,
+          "high_price": 16.24,
+          "low_price": 16.02,
+          "close_price": 16.12,
+          "volume": 20000,
+          "turnover": 322400.0
+        }
+      ]
+    },
+    "DEMO007": {
+      "daily_status": "missing",
+      "bars": []
     }
   }
 }

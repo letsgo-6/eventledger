@@ -145,6 +145,13 @@ def run_s2_extract(
                    d.is_inferred_time, d.raw_meta
             FROM raw_docs d
             LEFT JOIN entities e ON e.entity_id = d.primary_entity_id
+            WHERE NOT (
+                d.source_channel IN ('demo_media', 'demo_notice')
+                AND EXISTS (
+                    SELECT 1 FROM entity_mentions m
+                    WHERE m.doc_id = d.doc_id AND m.status = 'unresolved'
+                )
+            )
             ORDER BY d.doc_id ASC
             """
         )

@@ -4,12 +4,15 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, HelpCircle } from "lucide-react";
+import { CURATED_EVENT_IDS } from "@/lib/curated";
 import type { EntityMentionItem } from "@/lib/queries";
 
 export function EntityDisambiguationQueue({
   initialMentions,
+  publicDemo = false,
 }: {
   initialMentions: EntityMentionItem[];
+  publicDemo?: boolean;
 }) {
   const router = useRouter();
   const [selectedMap, setSelectedMap] = useState<Record<number, string>>({});
@@ -18,6 +21,7 @@ export function EntityDisambiguationQueue({
   const [msgMap, setMsgMap] = useState<Record<number, string>>({});
 
   const submitResolve = async (mentionId: number, status: "resolved" | "ignored") => {
+    if (publicDemo) return;
     const selected = selectedMap[mentionId] || "";
     if (status === "resolved" && !selected) {
       setMsgMap((prev) => ({
@@ -67,6 +71,8 @@ export function EntityDisambiguationQueue({
       {initialMentions.map((m) => {
         const chosen = selectedMap[m.mention_id] || "";
         const isResolved = m.status !== "unresolved";
+        const ticker = chosen.match(/\((DEMO\d+)\)$/)?.[1].toLowerCase();
+        const candidateEvent = ticker ? CURATED_EVENT_IDS.find((id) => id.startsWith("evt_" + ticker + "_")) : undefined;
 
         return (
           <div
@@ -145,33 +151,48 @@ export function EntityDisambiguationQueue({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <input
-                type="text"
-                placeholder="消歧确认备注（可选）..."
-                value={noteMap[m.mention_id] || ""}
-                onChange={(e) =>
-                  setNoteMap((prev) => ({ ...prev, [m.mention_id]: e.target.value }))
-                }
-                className="flex-1 min-w-[200px] rounded border border-slate-300 bg-white px-2.5 py-1.5 text-slate-900"
-              />
-              <button
-                type="button"
-                disabled={busyId === m.mention_id || !chosen}
-                onClick={() => submitResolve(m.mention_id, "resolved")}
-                className="rounded bg-slate-900 px-3 py-1.5 font-medium text-white hover:bg-slate-800 disabled:opacity-40"
-              >
-                {busyId === m.mention_id ? "提交中..." : "确认候选归属"}
-              </button>
-              <button
-                type="button"
-                disabled={busyId === m.mention_id}
-                onClick={() => submitResolve(m.mention_id, "ignored")}
-                className="rounded border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
-              >
-                标为无关/忽略
-              </button>
-            </div>
+            {publicDemo ? (
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-slate-600">
+                {chosen ? (
+                  <>
+                    <span>暂选 {chosen}，请选择证据核对主体。</span>
+                    {candidateEvent && (
+                      <Link href={`/events/${candidateEvent}`} className="font-medium text-blue-700 hover:underline">
+                        查看候选证据 →
+                      </Link>
+                    )}
+                  </>
+                ) : <span>请选择一个候选主体，查看对应证据。</span>}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <input
+                  type="text"
+                  placeholder="消歧确认备注（可选）..."
+                  value={noteMap[m.mention_id] || ""}
+                  onChange={(e) =>
+                    setNoteMap((prev) => ({ ...prev, [m.mention_id]: e.target.value }))
+                  }
+                  className="flex-1 min-w-[200px] rounded border border-slate-300 bg-white px-2.5 py-1.5 text-slate-900"
+                />
+                <button
+                  type="button"
+                  disabled={busyId === m.mention_id || !chosen}
+                  onClick={() => submitResolve(m.mention_id, "resolved")}
+                  className="rounded bg-slate-900 px-3 py-1.5 font-medium text-white hover:bg-slate-800 disabled:opacity-40"
+                >
+                  {busyId === m.mention_id ? "提交中..." : "确认候选归属"}
+                </button>
+                <button
+                  type="button"
+                  disabled={busyId === m.mention_id}
+                  onClick={() => submitResolve(m.mention_id, "ignored")}
+                  className="rounded border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                >
+                  标为无关/忽略
+                </button>
+              </div>
+            )}
 
             {msgMap[m.mention_id] && (
               <div className="text-indigo-700 font-medium">{msgMap[m.mention_id]}</div>

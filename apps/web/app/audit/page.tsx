@@ -4,11 +4,13 @@ import { Activity, Cpu, Lock, ShieldCheck } from "lucide-react";
 import { AuditLogTable } from "@/components/AuditLogTable";
 import { EntityDisambiguationQueue } from "@/components/EntityDisambiguationQueue";
 import { HealthBar } from "@/components/HealthBar";
+import { isPublicDemo } from "@/lib/publicDemo";
 import { getAuditDashboardData, getHealthSummary } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 export default async function AuditPage() {
+  const publicDemo = isPublicDemo();
   const [health, data] = await Promise.all([
     getHealthSummary(),
     getAuditDashboardData(),
@@ -118,10 +120,10 @@ export default async function AuditPage() {
             实体消歧待确认队列（简称撞车显式候选）
           </h2>
           <span className="text-xs text-slate-500">
-            规则：发现简称歧义（如“曙光”）时列出全部候选，严禁默认选中首项
+            {publicDemo ? "选择虚构候选公司后查看对应档案，选择仅在此页面有效。" : "规则：发现简称歧义（如“曙光”）时列出全部候选，严禁默认选中首项"}
           </span>
         </div>
-        <EntityDisambiguationQueue initialMentions={data.mentions} />
+        <EntityDisambiguationQueue initialMentions={data.mentions} publicDemo={publicDemo} />
       </section>
 
       {/* 人工修正锁定清单与原因码分布 */}

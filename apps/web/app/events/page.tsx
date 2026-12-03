@@ -8,6 +8,7 @@ import {
   type StreamInitialFilters,
 } from "@/components/EventStreamWorkspace";
 import { ImportEventTriggerButton } from "@/components/ImportEventModal";
+import { isPublicDemo } from "@/lib/publicDemo";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +61,7 @@ export default async function EventsArchivePage({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <ImportEventTriggerButton watchlist={watchlist} />
+          {!isPublicDemo() && <ImportEventTriggerButton watchlist={watchlist} />}
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:border-zinc-300 transition-colors"

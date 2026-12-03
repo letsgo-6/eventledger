@@ -98,7 +98,13 @@ function VersionSwitcherWithUrl({
   );
 }
 
-export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
+export function EventDetailWorkspace({
+  detail,
+  publicDemo,
+}: {
+  detail: EventDetailData;
+  publicDemo: boolean;
+}) {
   const {
     readModel,
     claims,
@@ -227,11 +233,13 @@ export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
                 <h1 className="text-lg font-semibold text-zinc-900">{readModel.title}</h1>
               </div>
 
-              <WatchButton
-                targetType="event"
-                targetId={readModel.event_id}
-                initialWatched={isWatched}
-              />
+              {!publicDemo && (
+                <WatchButton
+                  targetType="event"
+                  targetId={readModel.event_id}
+                  initialWatched={isWatched}
+                />
+              )}
             </div>
 
             <p className="rounded-xl border border-zinc-200/80 bg-[#F9F9F8] px-4 py-3 text-sm leading-6 text-zinc-800">
@@ -286,18 +294,20 @@ export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
                   <span>{showTimeQuad ? "收起时差" : "详细时差"}</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setShowHumanOps((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    showHumanOps
-                      ? "border-blue-600 bg-blue-600 text-white"
-                      : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
-                  }`}
-                >
-                  <SlidersHorizontal className="h-3 w-3" />
-                  <span>人工核验与纠偏工作台</span>
-                </button>
+                {!publicDemo && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHumanOps((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                      showHumanOps
+                        ? "border-blue-600 bg-blue-600 text-white"
+                        : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
+                    }`}
+                  >
+                    <SlidersHorizontal className="h-3 w-3" />
+                    <span>人工核验与纠偏工作台</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -313,7 +323,7 @@ export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
 
             <HumanEditMarker overrides={activeOverrides} />
 
-            {showHumanOps && (
+            {!publicDemo && showHumanOps && (
               <EventHumanOpsBox
                 eventId={readModel.event_id}
                 currentTitle={readModel.title}
@@ -566,23 +576,25 @@ export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
                         <span>{isExpanded ? "收起 Span 原文" : "查看 Span 原文"}</span>
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedClaimOps((prev) => ({
-                            ...prev,
-                            [claim.claim_id]: !prev[claim.claim_id],
-                          }))
-                        }
-                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-                          isOpsOpen
-                            ? "border-zinc-900 bg-zinc-900 text-white"
-                            : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
-                        }`}
-                      >
-                        <SlidersHorizontal className="h-3 w-3" />
-                        <span>{isOpsOpen ? "收起纠偏" : "纠偏 / 拆分"}</span>
-                      </button>
+                      {!publicDemo && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedClaimOps((prev) => ({
+                              ...prev,
+                              [claim.claim_id]: !prev[claim.claim_id],
+                            }))
+                          }
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                            isOpsOpen
+                              ? "border-zinc-900 bg-zinc-900 text-white"
+                              : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                        >
+                          <SlidersHorizontal className="h-3 w-3" />
+                          <span>{isOpsOpen ? "收起纠偏" : "纠偏 / 拆分"}</span>
+                        </button>
+                      )}
                     </div>
 
                     {isExpanded && (
@@ -599,7 +611,7 @@ export function EventDetailWorkspace({ detail }: { detail: EventDetailData }) {
                       </div>
                     )}
 
-                    {isOpsOpen && (
+                    {!publicDemo && isOpsOpen && (
                       <ClaimHumanEditControls
                         eventId={readModel.event_id}
                         claim={claim}

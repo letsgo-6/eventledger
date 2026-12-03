@@ -66,7 +66,7 @@ function readRecentChats(): RecentChatSummary[] {
   }
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children, publicDemo }: { children: React.ReactNode; publicDemo: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
@@ -270,32 +270,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* 底部系统设置按钮与版本信息 */}
         <div className="border-t border-zinc-200/70">
-          <div className="px-2.5 pt-2">
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              title="系统设置：管理 .env、API 密钥与接口 URL"
-              className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs text-zinc-700 hover:bg-zinc-200/75 hover:text-zinc-950 transition-colors ${
-                collapsed ? "justify-center px-0" : ""
-              }`}
-            >
-              <span className="flex items-center gap-2 min-w-0">
-                <Settings className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
-                {!collapsed && <span className="font-medium truncate">系统设置</span>}
-              </span>
-              {!collapsed && (
-                <span className="rounded bg-zinc-200/70 px-1.5 py-0.5 text-[10px] text-zinc-600 shrink-0">
-                  API / .env
+          {!publicDemo && (
+            <div className="px-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                title="系统设置：管理 .env、API 密钥与接口 URL"
+                className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs text-zinc-700 hover:bg-zinc-200/75 hover:text-zinc-950 transition-colors ${
+                  collapsed ? "justify-center px-0" : ""
+                }`}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <Settings className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
+                  {!collapsed && <span className="font-medium truncate">系统设置</span>}
                 </span>
-              )}
-            </button>
-          </div>
+                {!collapsed && (
+                  <span className="rounded bg-zinc-200/70 px-1.5 py-0.5 text-[10px] text-zinc-600 shrink-0">
+                    API / .env
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
 
           <div className="px-3 py-2 text-[10px] text-zinc-400 leading-relaxed">
             {!collapsed ? (
               <>
                 <div className="flex items-center justify-between text-zinc-500">
-                  <span>EventLedger v2.4</span>
+                  <span>{publicDemo ? "公开只读演示" : "EventLedger v2.4"}</span>
                   <span className="tabular-nums">{IS_SYNTHETIC_DEMO ? "虚构演示样本" : `${ARCHIVE_STATS.rawDocs} 文档归档`}</span>
                 </div>
                 <div className="truncate">仅作公开信息溯源 · 不构成任何投资建议</div>
@@ -349,7 +351,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      {!publicDemo && <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />}
     </div>
   );
 }

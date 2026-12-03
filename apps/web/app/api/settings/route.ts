@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isPublicDemo, publicDemoDenied } from "@/lib/publicDemo";
 import { invalidateAllReadCache } from "@/lib/cache";
 import { resetReadPool } from "@/lib/db";
 import {
@@ -38,6 +39,7 @@ async function notifyPipelineReload(resetDb: boolean, authToken: string): Promis
 }
 
 export async function GET() {
+  if (isPublicDemo()) return publicDemoDenied();
   const data = readEnvSettings();
   return NextResponse.json({
     ok: true,
@@ -46,6 +48,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  if (isPublicDemo()) return publicDemoDenied();
   const body = (await req.json().catch(() => ({}))) as {
     updates?: Record<string, string>;
     clearKeys?: string[];
@@ -73,6 +76,7 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (isPublicDemo()) return publicDemoDenied();
   const body = (await req.json().catch(() => ({}))) as {
     scope?: "secrets" | "all_optional";
   };

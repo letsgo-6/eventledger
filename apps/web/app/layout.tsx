@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
+import { isPublicDemo } from "@/lib/publicDemo";
 
 export const metadata: Metadata = {
   title: "EventLedger | 投研事件情报 Agent 工作台",
@@ -16,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body className="min-h-screen bg-white text-zinc-900 antialiased">
-        <AppShell>{children}</AppShell>
+        <AppShell publicDemo={isPublicDemo()}>{children}</AppShell>
       </body>
     </html>
   );

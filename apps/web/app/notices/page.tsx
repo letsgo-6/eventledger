@@ -1,6 +1,7 @@
 import { HealthBar } from "@/components/HealthBar";
 import { NoticeListClient } from "@/components/NoticeListClient";
 import { getHealthSummary, listNotices } from "@/lib/queries";
+import { isPublicDemo } from "@/lib/publicDemo";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,7 @@ export default async function NoticesPage() {
       <NoticeListClient
         initialNotices={data.notices}
         initialUnreadCount={data.unreadCount}
+        publicDemo={isPublicDemo()}
       />
     </div>
   );

@@ -17,6 +17,7 @@
         "NUMBER_CHECK_FAILED",
         "HUMAN_LOCKED",
         "CONFLICT_OPEN",
+        "PUBLIC_DEMO_READ_ONLY",
         "NOT_FOUND"
       ]
     },

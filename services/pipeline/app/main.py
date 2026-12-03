@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import os
+import re
 import time
+from collections.abc import Awaitable, Callable
 from typing import Any
 from urllib.request import Request as UrlRequest, urlopen
 
-from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
@@ -178,6 +180,28 @@ def _error_response(
             "retryable": retryable,
         },
     )
+
+
+def _is_public_demo() -> bool:
+    return os.environ.get("EVENTLEDGER_PUBLIC_DEMO", "").strip().lower() == "true"
+
+
+@app.middleware("http")
+async def enforce_public_demo(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    if _is_public_demo():
+        path = request.url.path
+        health = request.method in ("GET", "HEAD") and path == "/v1/health"
+        evidence_query = request.method == "POST" and (
+            path == "/v1/agent/chat/stream"
+            or re.fullmatch(r"/v1/events/[^/]+/ask", path) is not None
+        )
+        if not (health or evidence_query):
+            return _error_response(
+                403, "PUBLIC_DEMO_READ_ONLY", "公开演示仅支持浏览和离线证据问答。"
+            )
+    return await call_next(request)
 
 
 @app.get("/v1/health")
@@ -558,14 +582,15 @@ def ask_event_qa(
     x_fault_profile: str | None = Header(default=None, alias="X-Fault-Profile"),
 ) -> Any:
     _check_admin_token(authorization)
+    public_demo = _is_public_demo()
     try:
         with get_session() as session:
             return ask_event_assistant(
                 session,
                 event_id=event_id,
                 question=body.question,
-                fault_profile=x_fault_profile,
-                use_llm=body.use_llm,
+                fault_profile=None if public_demo else x_fault_profile,
+                use_llm=body.use_llm and not public_demo,
             )
     except ValueError as exc:
         return _error_response(400, "NOT_FOUND", str(exc))
@@ -602,15 +627,19 @@ async def agent_chat_stream(
     x_fault_profile: str | None = Header(default=None, alias="X-Fault-Profile"),
 ) -> StreamingResponse:
     _check_admin_token(authorization)
+    public_demo = _is_public_demo()
+    workflow_id = body.workflow_id
+    if public_demo and workflow_id != "daily_briefing":
+        workflow_id = "rumor_vs_official"
     gen = astream_agent_chat(
         message=body.message,
         project_id=body.project_id,
-        mode=body.mode,
-        workflow_id=body.workflow_id,
+        mode="qa" if public_demo else body.mode,
+        workflow_id=workflow_id,
         thscode=body.thscode,
-        history=body.history,
-        fault_profile=x_fault_profile,
-        use_llm=body.use_llm,
+        history=None if public_demo else body.history,
+        fault_profile=None if public_demo else x_fault_profile,
+        use_llm=body.use_llm and not public_demo,
     )
     return StreamingResponse(
         gen,

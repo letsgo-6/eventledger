@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRuntimeEnv } from "@/lib/envSettings";
+import { isPublicDemo, publicDemoDenied } from "@/lib/publicDemo";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  if (isPublicDemo()) return publicDemoDenied();
   const body = await req.json().catch(() => ({ target: "all" }));
   const pipelineBase = getRuntimeEnv("PIPELINE_BASE_URL", "http://127.0.0.1:8000").replace(/\/+$/, "");
   const token = getRuntimeEnv("PIPELINE_API_TOKEN", "");

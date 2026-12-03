@@ -287,7 +287,10 @@ function loadSessionFromStorage(chatId: string): StoredChatSession | null {
   }
 }
 
-export function AgentChatWorkspace() {
+export function AgentChatWorkspace({ publicDemo }: { publicDemo: boolean }) {
+  const workflows = publicDemo
+    ? PRESET_WORKFLOWS.filter(({ id }) => id === "daily_briefing" || id === "rumor_vs_official")
+    : PRESET_WORKFLOWS;
   const [chatId, setChatId] = useState<string>(() => `chat_${Date.now()}`);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -714,7 +717,7 @@ export function AgentChatWorkspace() {
   const renderComposerCard = (compact: boolean) => (
     <div className={compact ? "w-full max-w-3xl mx-auto" : "w-full max-w-[660px] mx-auto"}>
       <div className="relative rounded-[22px] border border-zinc-200 bg-white shadow-[0_2px_14px_rgba(0,0,0,0.05)] transition-shadow focus-within:border-zinc-300 focus-within:shadow-[0_4px_20px_rgba(0,0,0,0.07)]">
-        {showInsertMenu && (
+        {!publicDemo && showInsertMenu && (
           <div className="absolute bottom-full left-0 mb-2 w-72 rounded-xl border border-zinc-200 bg-white p-1.5 shadow-lg z-20">
             <div className="px-2.5 py-1 text-[11px] font-medium text-zinc-400">
               快捷插入示例情报
@@ -746,36 +749,40 @@ export function AgentChatWorkspace() {
               sendMessage();
             }
           }}
-          placeholder="自由提问聊知识，或输入公司名 / 粘贴公告原文启动事件核验..."
+          placeholder={publicDemo ? "输入问题，核验公开演示档案" : "自由提问聊知识，或输入公司名 / 粘贴公告原文启动事件核验..."}
           className="w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
         />
 
         <div className="flex items-center justify-between gap-2 px-3 pb-2.5">
-          <button
-            type="button"
-            onClick={() => setShowInsertMenu((v) => !v)}
-            title="插入示例原文"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-
-          <div className="flex items-center gap-2">
-            <select
-              value={mode}
-              onChange={(e) =>
-                setMode(
-                  e.target.value as "auto" | "chat" | "qa" | "analyze" | "live"
-                )
-              }
-              className="rounded-lg bg-transparent px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none cursor-pointer"
+          {!publicDemo && (
+            <button
+              type="button"
+              onClick={() => setShowInsertMenu((v) => !v)}
+              title="插入示例原文"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
             >
-              <option value="auto">智能路由</option>
-              <option value="chat">自由聊天</option>
-              <option value="qa">证据问答</option>
-              <option value="live">实时查资讯 (iFinD)</option>
-              <option value="analyze">新情报研判</option>
-            </select>
+              <Plus className="h-4 w-4" />
+            </button>
+          )}
+
+          <div className="ml-auto flex items-center gap-2">
+            {!publicDemo && (
+              <select
+                value={mode}
+                onChange={(e) =>
+                  setMode(
+                    e.target.value as "auto" | "chat" | "qa" | "analyze" | "live"
+                  )
+                }
+                className="rounded-lg bg-transparent px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none cursor-pointer"
+              >
+                <option value="auto">智能路由</option>
+                <option value="chat">自由聊天</option>
+                <option value="qa">证据问答</option>
+                <option value="live">实时查资讯 (iFinD)</option>
+                <option value="analyze">新情报研判</option>
+              </select>
+            )}
 
             <button
               type="button"
@@ -851,7 +858,7 @@ export function AgentChatWorkspace() {
                   为你推荐
                 </div>
                 <div className="space-y-0.5">
-                  {PRESET_WORKFLOWS.map(({ id, label, prompt, Icon, mode: wfMode }) => (
+                  {workflows.map(({ id, label, prompt, Icon, mode: wfMode }) => (
                     <button
                       key={id}
                       type="button"

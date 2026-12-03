@@ -57,14 +57,14 @@ Next.js 服务端通过读连接池查询 PostgreSQL 视图与读模型。写入
 
 ## 测试与评测
 
-先在专用 PostgreSQL 演示库恢复样本，再运行 `python -m pytest services/pipeline/tests -q`。公开版验收为 **31 项通过、1 项跳过**，跳过项依赖本地真实盲测集。验证覆盖证据 Span、版本演化、人工优先、故障降级、流式响应及设置脱敏。 [故障矩阵](docs/fault_matrix_report.md) · [AI 使用与验证记录](docs/AI_LOG.md)
+先在专用 PostgreSQL 演示库恢复样本，再运行 `python -m pytest services/pipeline/tests -q`。公开版验收为 **42 项通过、1 项跳过**，跳过项依赖本地真实盲测集。验证覆盖证据 Span、版本演化、人工优先、故障降级、流式响应及设置脱敏。 [故障矩阵](docs/fault_matrix_report.md) · [AI 使用与验证记录](docs/AI_LOG.md)
 
 原验收环境使用 30 个真实事件作冻结盲测，LLM 归并的 Pairwise F1 为 dev **0.9526**、test **0.9515**。这些是历史指标。公开版的虚构样本用于操作演示。
 
 ## 边界
 
 - 跨期分笔、框架协议与正式合同、标题与正文冲突等情况仍需人工复核。仅有标题的文档按规则降级，市场回顾只基于历史行情。
-- 当前版本支持小规模自托管。多租户隔离、持久任务队列和集中密钥管理属于 [企业级改造方案](docs/architecture.md)。共享公网部署前，应升级受已知安全问题影响的 Next.js 依赖。 [Next.js 安全公告](https://nextjs.org/blog/CVE-2025-66478)
+- 当前版本支持小规模自托管。共享公网演示在 Web 和 FastAPI 都启用 `EVENTLEDGER_PUBLIC_DEMO=true`，只开放浏览与离线证据问答。多租户隔离、持久任务队列和集中密钥管理属于企业级改造方案。 [公网部署设置](docs/deploy_and_rollback.md#共享公网只读演示) · [企业级架构](docs/architecture.md)
 
 ## 授权
 

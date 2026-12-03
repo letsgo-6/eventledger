@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { EventDetailWorkspace } from "@/components/EventDetailWorkspace";
+import { isPublicDemo } from "@/lib/publicDemo";
 import { HealthBar } from "@/components/HealthBar";
 import { getEventDetail, getHealthSummary } from "@/lib/queries";
 
@@ -24,7 +25,7 @@ export default async function EventDetailPage({
   return (
     <div className="space-y-5">
       <HealthBar health={health} />
-      <EventDetailWorkspace detail={detail} />
+      <EventDetailWorkspace detail={detail} publicDemo={isPublicDemo()} />
     </div>
   );
 }

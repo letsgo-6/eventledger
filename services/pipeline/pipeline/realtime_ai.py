@@ -1259,7 +1259,7 @@ def _resolve_project_scope(
         if "." in project_id:
             code = project_id.strip().upper()
             return curated_ids, code, f"标的 {code}"
-    return curated_ids, None, "全部核心档案 (20)"
+    return curated_ids, None, f"全部核心档案 ({len(curated_ids)})"
 
 
 def run_agent_chat(
@@ -2001,7 +2001,7 @@ def _plan_steps_for_intent(intent: str) -> list[dict[str, str]]:
     return [
         {"id": "s1", "title": "解析核验意图与项目作用域", "status": "pending"},
         {"id": "s2", "title": "检索核心档案关联事件与 E1–E5 证据", "status": "pending"},
-        {"id": "s3", "title": "调用 DeepSeek 执行跨信源证据分析", "status": "pending"},
+        {"id": "s3", "title": "生成跨信源证据核验结论", "status": "pending"},
         {"id": "s4", "title": "校验数字、合规底线并绑定原文 Span", "status": "pending"},
     ]
 

@@ -20,9 +20,11 @@ const WEBHOOK_ENABLED = process.env.NEXT_PUBLIC_ENABLE_WEBHOOK_NOTIFY === "true"
 export function NoticeListClient({
   initialNotices,
   initialUnreadCount,
+  publicDemo,
 }: {
   initialNotices: NoticeItem[];
   initialUnreadCount: number;
+  publicDemo: boolean;
 }) {
   const router = useRouter();
   const [notices, setNotices] = useState(initialNotices);
@@ -101,7 +103,7 @@ export function NoticeListClient({
             <span>
               {new Date(n.created_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}
             </span>
-            {!n.is_read && (
+            {!publicDemo && !n.is_read && (
               <button
                 type="button"
                 onClick={() => markRead(n.notice_id)}
@@ -172,7 +174,7 @@ export function NoticeListClient({
               />
               <span>按事件分组</span>
             </label>
-            {unreadCount > 0 && (
+            {!publicDemo && unreadCount > 0 && (
               <button
                 type="button"
                 onClick={markAllRead}
